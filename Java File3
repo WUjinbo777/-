@@ -1,0 +1,45 @@
+import java.util.Scanner;
+
+public class ScoreAverage {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        final int STUDENT_NUM = 5;
+        int[] scores = new int[STUDENT_NUM];
+
+        System.out.println("===== 3. 计算平均分 =====");
+        // 录入合法成绩
+        for (int i = 0; i < STUDENT_NUM; i++) {
+            while (true) {
+                System.out.printf("请输入第%d个学生的Java成绩（0-100）：", i + 1);
+                if (!scanner.hasNextInt()) {
+                    System.out.println("❌ 输入无效！请输入0-100之间的整数。");
+                    scanner.next();
+                    continue;
+                }
+                int score = scanner.nextInt();
+                if (score >= 0 && score <= 100) {
+                    scores[i] = score;
+                    break;
+                } else {
+                    System.out.println("❌ 成绩超出范围！请输入0-100之间的整数。");
+                }
+            }
+        }
+
+        // 计算平均分
+        double avg = calculateAvg(scores);
+        System.out.printf("%n✅ 5个学生的Java平均分为：%.2f%n", avg);
+        scanner.close();
+    }
+
+    /**
+     * 计算平均分方法
+     */
+    public static double calculateAvg(int[] scores) {
+        int sum = 0;
+        for (int score : scores) {
+            sum += score;
+        }
+        return (double) sum / scores.length;
+    }
+}
